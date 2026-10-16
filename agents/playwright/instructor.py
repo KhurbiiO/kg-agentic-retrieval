@@ -3,13 +3,17 @@
 from __future__ import annotations
 
 import json
+
 from time import perf_counter
+
 from urllib.parse import urlparse
 
 from langchain_core.language_models.chat_models import BaseChatModel
 
-from agents.builder import BuilderAgent
-from agents.controller import ControllerAgent
+from agents.playwright.builder import BuilderAgent
+
+from agents.playwright.controller import ControllerAgent
+
 from agents.models import (
     GoalVerification,
     GroundedAnswer,
@@ -19,13 +23,14 @@ from agents.models import (
     StageMetric,
     TriAgentResult,
 )
+
 from agents.tracing import ProcessTracer
+
 from agents.usage import ModelUsageTracker
+
 from store.hyperedge_vector_store import HyperedgeVectorIndex, ONTOLOGY_FACETS
 
-
 AVAILABLE_RETRIEVAL_FACETS = ", ".join(ONTOLOGY_FACETS)
-
 
 INSTRUCTOR_PROMPT = """Analyze the user's retrieval request and create a precise
 browser-retrieval plan. Extract exactly one literal HTTP(S) seed URL from the

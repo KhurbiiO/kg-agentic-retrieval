@@ -5,13 +5,16 @@ from __future__ import annotations
 import json
 
 from langchain_core.language_models.chat_models import BaseChatModel
+
 from rdflib import URIRef
 
 from agents.models import ControllerResult, GraphTriple, KnowledgeGraph, RetrievalPlan
-from agents.tracing import ProcessTracer
-from agents.usage import ModelUsageTracker
-from store import ONTOLOGY_FACETS, RDFKnowledgeGraphStore
 
+from agents.tracing import ProcessTracer
+
+from agents.usage import ModelUsageTracker
+
+from store import ONTOLOGY_FACETS, RDFKnowledgeGraphStore
 
 def _facet_grounding() -> str:
     lines = []
@@ -21,9 +24,7 @@ def _facet_grounding() -> str:
         lines.append(f"- {facet}: {', '.join(terms)}")
     return "\n".join(lines)
 
-
 HYPEREDGE_FACET_GROUNDING = _facet_grounding()
-
 
 SCHEMA_ORG_GROUNDING = """
 Use Schema.org as the primary vocabulary.
@@ -150,7 +151,6 @@ Return valid JSON only:
     "<<SCHEMA_ORG_GROUNDING>>",
     SCHEMA_ORG_GROUNDING.replace("<<HYPEREDGE_FACETS>>", HYPEREDGE_FACET_GROUNDING),
 )
-
 
 class BuilderAgent:
     """Accumulate content facts from Controller ARIA output."""

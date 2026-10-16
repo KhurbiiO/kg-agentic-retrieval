@@ -1,9 +1,12 @@
 """Three-agent ARIA retrieval and knowledge-graph workflow."""
 
-from .builder import BuilderAgent
-from .controller import ControllerAgent
-from .factory import create_tri_agent
-from .instructor import InstructorAgent
+from agents.browsergym.builder import BrowserGymBuilderAgent
+from agents.playwright.builder import BuilderAgent
+from agents.browsergym.controller import BrowserGymControllerAgent
+from agents.playwright.controller import ControllerAgent
+from .factory import create_browsergym_tri_agent, create_tri_agent
+from agents.browsergym.instructor import BrowserGymInstructorAgent
+from agents.playwright.instructor import InstructorAgent
 from .models import (
     ControllerDecision,
     ControllerObservation,
@@ -17,11 +20,16 @@ from .models import (
     RetrievalPlan,
     StageMetric,
     TriAgentResult,
+    BrowserGymTriAgentResult,
 )
 from .tracing import ProcessTracer
 
 __all__ = [
     "BuilderAgent",
+    "BrowserGymBuilderAgent",
+    "BrowserGymControllerAgent",
+    "BrowserGymInstructorAgent",
+    "BrowserGymTriAgentResult",
     "ControllerAgent",
     "ControllerDecision",
     "ControllerObservation",
@@ -38,4 +46,5 @@ __all__ = [
     "StageMetric",
     "TriAgentResult",
     "create_tri_agent",
+    "create_browsergym_tri_agent",
 ]

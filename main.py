@@ -12,7 +12,7 @@ QUESTION = "What useful information is available on this page?"
 
 INSTRUCTOR_MODEL = "ollama:deepseek-r1:8b"
 CONTROLLER_MODEL = "ollama:qwen3:9b"
-BUILD_MODEL = "ollama:qwen3:9b"
+BUILDER_MODEL = "ollama:qwen3:9b"
 GRAPH_EMBEDDING_MODEL = "ollama:nomic-embed-text"
 
 MAX_CONTROLLER_ACTIONS = 5
@@ -54,7 +54,7 @@ def run_tri_agent():
         graph_vector_database_path=GRAPH_VECTOR_DATABASE_PATH,
         instructor_model=INSTRUCTOR_MODEL,
         controller_model=CONTROLLER_MODEL,
-        builder_model=BUILD_MODEL,
+        builder_model=BUILDER_MODEL,
         graph_embedding_model=GRAPH_EMBEDDING_MODEL,
         preload_models=PRELOAD_MODELS,
         ollama_keep_alive=OLLAMA_KEEP_ALIVE,

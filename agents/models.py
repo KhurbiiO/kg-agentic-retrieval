@@ -129,6 +129,8 @@ class GraphQueryStep(BaseModel):
     answer: str | None = None
     limitations: list[str] = Field(default_factory=list)
     reasoning: str
+
+
 class TriAgentResult(BaseModel):
     plan: RetrievalPlan
     controller: ControllerResult | None = None
@@ -138,5 +140,24 @@ class TriAgentResult(BaseModel):
     answer: str | None = None
     completed: bool
     metrics: list[StageMetric]
+    graph_queries: list[dict] = Field(default_factory=list)
+    total_duration_ms: float
+
+
+class BrowserGymTriAgentResult(BaseModel):
+    """Result of a tri-agent episode executed by a BrowserGym environment."""
+
+    plan: RetrievalPlan
+    graph: KnowledgeGraph
+    verification: GoalVerification
+    verification_history: list[GoalVerification]
+    answer: str | None = None
+    completed: bool
+    browsergym_success: bool
+    reward: float = 0.0
+    terminated: bool = False
+    truncated: bool = False
+    steps: list[dict] = Field(default_factory=list)
+    metrics: list[StageMetric] = Field(default_factory=list)
     graph_queries: list[dict] = Field(default_factory=list)
     total_duration_ms: float

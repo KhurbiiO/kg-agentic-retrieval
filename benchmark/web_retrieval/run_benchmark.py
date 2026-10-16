@@ -2,7 +2,7 @@
 
 Edit the constants below, then run::
 
-    python -m benchmark.run_benchmark
+    python -m benchmark.web_retrieval.run_benchmark
 
 Results are appended after every task, so interrupted runs can be resumed.
 """
@@ -19,13 +19,13 @@ from queue import Empty
 from time import monotonic, perf_counter
 from typing import Any
 
-from benchmark.generated.algorithms import BenchmarkAlgorithm, TriAgentAlgorithm
-from benchmark.generated.judge import ModelAnswerJudge
-from benchmark.generated.ollama_service import OllamaSupervisor
+from benchmark.web_retrieval.algorithms import BenchmarkAlgorithm, TriAgentAlgorithm
+from benchmark.web_retrieval.judge import ModelAnswerJudge
+from benchmark.web_retrieval.ollama_service import OllamaSupervisor
 
 
 DATASET_PATH = Path(__file__).parent / "tasks" / "WebWalkerQA_EN_tasks_247.json"
-OUTPUT_DIRECTORY = Path("output") / "benchmark"
+OUTPUT_DIRECTORY = Path("output") / "web_retrieval"
 SCORABLE_ONLY = True
 TASK_IDS: set[str] = set()  # Empty means all eligible tasks.
 TASK_LIMIT: int | None = None

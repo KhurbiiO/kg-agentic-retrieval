@@ -3,10 +3,15 @@
 from __future__ import annotations
 
 import json
+
 from time import perf_counter
 
+from typing import Any
+
 from langchain_core.language_models.chat_models import BaseChatModel
+
 from playwright.sync_api import Error as PlaywrightError
+
 from agents.models import (
     ControllerDecision,
     ControllerObservation,
@@ -14,12 +19,16 @@ from agents.models import (
     NavigationGoal,
     RetrievalPlan,
 )
-from agents.tracing import ProcessTracer
-from agents.usage import ModelUsageTracker
-from agents.controller.navigation import execute_browser_action, refresh_stable_snapshot
-from utils.aria import AriaPage
-from utils.structured_data import StructuredDataExtractor, StructuredDataResult
 
+from agents.tracing import ProcessTracer
+
+from agents.usage import ModelUsageTracker
+
+from agents.playwright.navigation import execute_browser_action, refresh_stable_snapshot
+
+from utils.aria import AriaPage
+
+from utils.structured_data import StructuredDataExtractor, StructuredDataResult
 
 CONTROLLER_PROMPT = """You control a browser through bounded Playwright actions.
 Use the retrieval plan and current ARIA snapshot to decide one next action.
