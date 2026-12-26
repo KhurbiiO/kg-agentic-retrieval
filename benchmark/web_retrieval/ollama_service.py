@@ -15,7 +15,7 @@ class OllamaSupervisor:
         *,
         base_url: str = "http://127.0.0.1:11434",
         start_timeout_seconds: float = 30,
-        log_path: str | Path = "output/benchmark/ollama.log",
+        log_path: str | Path = "output/web_retrieval/ollama.log",
     ) -> None:
         self.base_url = base_url.rstrip("/")
         self.start_timeout_seconds = start_timeout_seconds

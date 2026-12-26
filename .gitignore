@@ -203,6 +203,12 @@ tempCodeRunnerFile.py
 
 # Ruff stuff:
 .ruff_cache/
+.pytest_cache/
+
+# Runtime outputs
+output/
+*.sqlite
+*.sqlite3
 
 # PyPI configuration file
 .pypirc

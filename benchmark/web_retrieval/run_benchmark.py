@@ -2,7 +2,7 @@
 
 Edit the constants below, then run::
 
-    python -m benchmark.run_benchmark
+    python -m benchmark.web_retrieval.run_benchmark
 
 Results are appended after every task, so interrupted runs can be resumed.
 """
@@ -19,13 +19,13 @@ from queue import Empty
 from time import monotonic, perf_counter
 from typing import Any
 
-from benchmark.algorithms import BenchmarkAlgorithm, TriAgentAlgorithm
-from benchmark.judge import ModelAnswerJudge
-from benchmark.ollama_service import OllamaSupervisor
+from benchmark.web_retrieval.algorithms import BenchmarkAlgorithm, TriAgentAlgorithm
+from benchmark.web_retrieval.judge import ModelAnswerJudge
+from benchmark.web_retrieval.ollama_service import OllamaSupervisor
 
 
-DATASET_PATH = Path(__file__).parent / "tasks" / "T3.json"
-OUTPUT_DIRECTORY = Path("output") / "benchmark"
+DATASET_PATH = Path(__file__).parent / "tasks" / "WebWalkerQA_EN_tasks_247.json"
+OUTPUT_DIRECTORY = Path("output") / "web_retrieval"
 SCORABLE_ONLY = True
 TASK_IDS: set[str] = set()  # Empty means all eligible tasks.
 TASK_LIMIT: int | None = None
@@ -40,7 +40,7 @@ OLLAMA_CONNECTION_RETRIES = 1
 
 ALGORITHMS: list[BenchmarkAlgorithm] = [
     TriAgentAlgorithm(
-        name="TriAgent_V0_2",
+        name="WebWalkerQA_EN",
         instructor_model="ollama:qwen3.6:27b",
         controller_model="ollama:qwen3.6:27b",
         builder_model="ollama:qwen3.6:27b",
@@ -50,6 +50,8 @@ ALGORITHMS: list[BenchmarkAlgorithm] = [
 
 def _load_tasks() -> list[dict[str, Any]]:
     tasks = json.loads(DATASET_PATH.read_text(encoding="utf-8"))
+    for task in tasks:
+        task.setdefault("scorable", True)
     selected = [
         task for task in tasks
         if (not SCORABLE_ONLY or task.get("scorable") is True)
